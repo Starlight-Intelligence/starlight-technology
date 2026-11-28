@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  outputFileTracingIncludes: { "/api/studio/mcp": ["./.studio-generated/widget.html"] },
   poweredByHeader: false,
   reactStrictMode: true,
   async headers() {

@@ -1,0 +1,16 @@
+{
+  "apple-mac-studio": {
+    "widthMm": 197,
+    "depthMm": 197,
+    "heightMm": 95,
+    "source": "https://www.apple.com/mac-studio/specs/",
+    "observedOn": "2026-11-29"
+  },
+  "nvidia-dgx-spark": {
+    "widthMm": 150,
+    "depthMm": 150,
+    "heightMm": 50.5,
+    "source": "https://docs.nvidia.com/dgx/dgx-spark/hardware.html",
+    "observedOn": "2026-11-29"
+  }
+}

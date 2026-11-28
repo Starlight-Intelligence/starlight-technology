@@ -39,6 +39,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority
     })),
     { url: `${base}/shop/mobile-creator-kit`, lastModified: new Date("2026-11-22"), changeFrequency: "weekly", priority: 0.85 },
+    ...["/studio-architect", "/guides/studio-source-monitor"].map(path => ({ url: base + path, lastModified: new Date("2026-11-29"), priority: 0.8 })),
     ...shopProducts.map(({ slug }) => ({
       url: `${base}/shop/${slug}`,
       lastModified: updated,

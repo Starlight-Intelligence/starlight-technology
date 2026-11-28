@@ -1,0 +1,173 @@
+.header {
+  margin: 2.5rem 0 1.8rem;
+  max-width: 58rem;
+}
+.header h1 {
+  font-size: clamp(2.4rem, 6vw, 5rem);
+  line-height: 1.03;
+  letter-spacing: -0.05em;
+  margin: 0.5rem 0;
+}
+.header p,
+.card p {
+  line-height: 1.55;
+  color: #c2cbc9;
+}
+.grid {
+  display: grid;
+  grid-template-columns: minmax(16rem, 0.72fr) minmax(0, 1.28fr);
+  gap: 1rem;
+  align-items: start;
+}
+.card {
+  background: #141b1c;
+  border: 1px solid #354443;
+  border-radius: 12px;
+  padding: clamp(1rem, 2.8vw, 2rem);
+  color: #f2f4f0;
+  min-width: 0;
+}
+.card h2 {
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  line-height: 1.15;
+  margin: 0.3rem 0 1rem;
+}
+.inputs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+.card label {
+  display: grid;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  margin-bottom: 0.75rem;
+}
+.card :is(select, input) {
+  font: inherit;
+  color: #f0f4ee;
+  background: #0e1415;
+  border: 1px solid #667571;
+  padding: 0.6rem;
+  width: 100%;
+  border-radius: 4px;
+}
+.card button {
+  border: 1px solid #73827e;
+  background: #202e2c;
+  border-radius: 4px;
+  padding: 0.45rem 0.65rem;
+  color: #f4fff6;
+  cursor: pointer;
+  font: inherit;
+}
+.card a,
+.footer a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  color: #dfeddb;
+}
+.plot {
+  background: #0f1516;
+  width: 100%;
+  height: clamp(12rem, 24vw, 18rem);
+  padding: 1rem;
+}
+.items {
+  list-style: none;
+  padding: 0;
+}
+.items li {
+  margin: 0.75rem 0;
+  border-bottom: 1px solid #394442;
+  padding-bottom: 0.75rem;
+}
+.items span {
+  display: block;
+  color: #bac9c7;
+  margin: 0.2rem 0;
+}
+.footer {
+  padding: 2rem 0 4rem;
+}
+.guide {
+  max-width: 48rem;
+  line-height: 1.7;
+  padding-bottom: 5rem;
+}
+.guide h2 {
+  margin: 1.8rem 0 0.5rem;
+}
+.guide a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.guide pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: #151c1b;
+  padding: 1rem;
+}
+.guide aside {
+  border-left: 3px solid #a6c6ae;
+  padding: 0.75rem 1rem;
+  background: #171e1d;
+}
+.guide p {
+  margin: 0.7rem 0;
+}
+@media (max-width: 760px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .header {
+    margin-top: 1.5rem;
+  }
+}
+
+.mast {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  align-items: center;
+  gap: 2rem;
+  padding: 2.2rem 0;
+}
+.mast .header {
+  margin: 0;
+}
+.mast figure {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #322b25;
+}
+.mast figure img {
+  display: block;
+  width: 100%;
+  height: clamp(150px, 17vw, 240px);
+  object-fit: cover;
+  object-position: center 54%;
+}
+.mast figcaption {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  padding: 0.22rem 0.5rem;
+  font: 11px/1.4 system-ui;
+  background: #111e;
+  color: #fff;
+}
+.mast a {
+  text-decoration: underline;
+}
+@media (max-width: 760px) {
+  .mast {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    padding: 1.5rem 0;
+  }
+  .mast figure img {
+    height: 140px;
+  }
+}
