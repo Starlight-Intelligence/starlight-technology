@@ -2,7 +2,8 @@ import { App } from "@modelcontextprotocol/ext-apps";
 const app = new App({ name: "Studio Architect", version: "1.0.0" });
 const output = document.querySelector("output");
 const field = document.querySelector("input");
-const form = document.querySelector("form");
+const controls = document.getElementById("controls");
+const recalculate = document.querySelector("button");
 let input;
 function show(result) {
   const plan = result.structuredContent;
@@ -19,12 +20,11 @@ function show(result) {
     `Width margin: ${plan.widthMarginMm} mm · Depth margin: ${plan.depthMarginMm} mm`,
     plan.limitation,
   ].join("\n");
-  form.hidden = false;
+  controls.hidden = false;
 }
 app.ontoolresult = show;
-form.addEventListener("submit", async (event) => {
-  event.preventDefault();
-  if (!input || !form.reportValidity()) return;
+recalculate.addEventListener("click", async () => {
+  if (!input || !field.reportValidity()) return;
   try {
     show(
       await app.callServerTool({
