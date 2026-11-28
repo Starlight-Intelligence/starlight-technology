@@ -86,7 +86,7 @@ export default function ContractsPage() {
             <tbody>{ownership.map(([object, owner, clarification]) => <tr key={object}><td>{object}</td><td>{owner}</td><td>{clarification}</td><td><strong>Contract version + asset / data record</strong></td></tr>)}</tbody>
           </table>
           <div className={styles.heroActions}>
-            <Link className={styles.primaryAction} href="/checkout/infrastructure-blueprint">Commission the contract issue map <ArrowIcon /></Link>
+            <Link className={styles.primaryAction} href="/checkout/infrastructure-blueprint">Check blueprint availability <ArrowIcon /></Link>
             <Link className={styles.secondaryAction} href="/infrastructure/compose">Return to deal composer</Link>
           </div>
           <SourceNote>Electronic signatures and validation should use the parties&apos; accepted qualified providers and jurisdiction-specific counsel. EU trust-service context: <a href="https://digital-strategy.ec.europa.eu/en/policies/eidas-regulation">European Commission eIDAS policy</a>.</SourceNote>
