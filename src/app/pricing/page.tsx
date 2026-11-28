@@ -38,7 +38,7 @@ export default function PricingPage() {
             <figcaption>
               <p className="eyebrow">Free comparison · local AI</p>
               <Link className={styles.example} href={`/compare/${example.slug}`}>
-                RTX 5080 or RTX 5090? <span aria-hidden="true">↗</span>
+                RTX 5080 or RTX 5090? <span aria-hidden="true">→</span>
               </Link>
               <p className={styles.credit}>
                 Palit RTX 5090 photographed by <a href={photo.sourceUrl}>{photo.author}</a> · <a href={photo.licenseUrl}>{photo.license}</a>.
