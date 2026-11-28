@@ -1,0 +1,30 @@
+{
+  "feature": "Studio Architect equipment placement and organic research commerce",
+  "route": "/studio-architect",
+  "base": "238de990aca934b8bc23f182bca0f2fbe71eb804",
+  "designKernel": "35c96d7fb4a75d879a92756e03ab5018228eea27",
+  "verifiedOn": "2026-11-29",
+  "environment": "Local production build, headless Chromium, reduced motion enabled",
+  "screenshots": [
+    "1440.jpg",
+    "390.jpg"
+  ],
+  "checks": {
+    "interaction": "Both viewports changed the width to 371 mm, observed the pair exceed the desk, selected Spark, followed the permalink, exported the JSON plan and loaded the dimensioned 3D model.",
+    "commerce": "On both viewports the organic guide resolved the issued referral with disclosure and sponsored qualification. A tagged request resolved the ordinary Apify URL.",
+    "layout": "1440 by 900 and 390 by 844; neither viewport had horizontal document overflow. Photography uses the existing licensed DGX Spark image and visible attribution.",
+    "mcp": "Official client initialization, discovery, resource read and two tool calls verified at the 371/372 mm boundary. Physical AR and ChatGPT directory availability require separate verification.",
+    "widget": "The official AppBridge connected a scripts-only sandbox, rendered the server result, and called the placement tool again from the width control. Changing 372 mm to 371 mm changed the visible verdict."
+  },
+  "designReview": {
+    "reviewer": "Maker review of both captures and browser checks",
+    "decisionObject": 5,
+    "hierarchy": 4,
+    "craft": 4,
+    "responsive": 4,
+    "accessibility": 4,
+    "restraint": 5,
+    "total": 26,
+    "scale": 30
+  }
+}

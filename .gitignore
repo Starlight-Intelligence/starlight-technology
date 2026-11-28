@@ -31,3 +31,6 @@ Thumbs.db
 
 # local evidence exports
 .tmp/
+
+# Rebuilt for each studio app deployment
+.studio-generated/
