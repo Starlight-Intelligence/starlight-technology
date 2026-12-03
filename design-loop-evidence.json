@@ -171,5 +171,60 @@
       "scale": 30
     },
     "limitation": "Visual and interaction review used Chromium. No physical iPhone or carrier activation test."
+  },
+  "creatorSystemBlueprint": {
+    "feature": "Creator System Blueprint workstation brief",
+    "date": "2026-12-04",
+    "routes": [
+      "/blueprint"
+    ],
+    "verifiedCodeCommit": "98db08c692c9e79048d5570261088748558e51ee",
+    "verifiedCodeTree": "27b04fde03caf8c0cc11e6d0d86a63dc8bd5aecb",
+    "baselineProductionCommit": "6c70082306853e480056371fe0b49c60650f6a69",
+    "pullRequest": "https://github.com/Starlight-Intelligence/starlight-technology/pull/84",
+    "evidence": {
+      "archive": "https://github.com/frankxai/agentic-ops/tree/ccb9486aac81d4bb776782a8aed1ef8361ac414c/evidence/luminary-tech-blueprint",
+      "originalEvidence": "capture-manifest.json",
+      "finalManifest": "reflow/manifest.json",
+      "desktopAndMobileComparisons": [
+        "reflow/comparison-desktop.webp",
+        "reflow/comparison-mobile.webp"
+      ],
+      "completedBrief": [
+        "reflow/result-desktop.webp",
+        "reflow/result-mobile.webp"
+      ],
+      "independentBrowser": "independent-browser.json",
+      "accessibility": "reflow/accessibility.json",
+      "scoredReview": "reflow/visual-review.json",
+      "fontEnlargement": "reflow/reflow-24.json",
+      "independentFontEnlargement": "reflow/design-text-zoom-final.json"
+    },
+    "inspection": "Compared live production with the compiled candidate at 1440×960 and 390×844. Keyboard-only review exercised required input, preview, edit focus, tab recovery and the matching download/email payload. At 320×750 the same flow finished with tab storage blocked. A separate verifier exercised all three steps at 375, 768 and 1440 CSS pixels with reduced motion. The candidate preview served the page, waitlist, guide and builds with HTTP 200. Enlarged-text review exposed an overflowing global navigation link. The corrected compiled candidate passed 24 combinations on /blueprint and /shop at 320, 375, 390, 768, 960 and 1440px with 100% and 200% root text. Both full documents and visible navigation controls fit. An independent browser verifier reproduced six enlarged-text cases, including finished brief focus and layout.",
+    "reviewer": "Independent visual reviewer (Codex), distinct from the implementer. An independent browser verifier reproduced the flow and enlarged-text finding.",
+    "score": {
+      "decisionObject": 4,
+      "hierarchy": 5,
+      "craft": 4,
+      "responsive": 5,
+      "accessibility": 4,
+      "restraint": 5,
+      "total": 27,
+      "scale": 30
+    },
+    "judgment": {
+      "decisionObject": "The named workload, retained equipment, country, ceiling and timing become an inspectable brief, which the user can edit, download or send. A historical workstation photograph gives context in the opening. An example of the actual completed brief only appears after intake.",
+      "hierarchy": "The studio decision leads, a single lime action opens the workbench, and the light paper draws the eye to the actionable form and receipt. Advice and human-review availability follow the free output.",
+      "craft": "The physical specimen, restrained caption and ruled document give Starlight Technology a coherent editorial identity. The enclosure illustrates a class of hardware and does not show the bottleneck or a worked configuration.",
+      "responsive": "Independently inspected /blueprint at 320, 375, and 1440px, plus /shop at 375, 768, and 1440px, with 200% text. Every document fit exactly. Each Blueprint result retained heading focus and zero overflow. Normal text and visual conclusions are backed by the original screenshot set.",
+      "accessibility": "Four prior tagged Axe result sets passed on unchanged route source. On the corrected build enlarged-text reflow and result focus passed. Screen reader and cross-browser assistive-technology evaluation remains unverified.",
+      "restraint": "Lime marks intent, the light surface identifies editable or completed material, and native browser controls do the work. No ornamental motion, overlays or competing purchase funnel were introduced."
+    },
+    "limitations": [
+      "Chromium viewport, keyboard and axe testing covers the recorded states. Physical-device and assistive-technology review remain separate.",
+      "The cited commit is the tested product-code revision. The following commit adds this review record only. Authenticated publication approvals and the post-promotion production inspection remain outstanding."
+    ],
+    "originalCodeCommit": "3d1bb69e8f5bb543a3930ad3ac1502d53d768d8a",
+    "originalPreviewDeployment": "https://starlight-technology-46gxw3rbh-starlight-intelligence.vercel.app/blueprint"
   }
 }
