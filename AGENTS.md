@@ -23,7 +23,7 @@ Starlight Technology is the buying-intelligence and complete-system design platf
 
 ## Product boundaries
 
-- `frankx.ai/stack` owns Frank's personal ÔÇ£what I use and whyÔÇØ content.
+- `frankx.ai/stack` owns Frank's personal “what I use and why” content.
 - This repo owns market-wide comparisons, complete builds, evidence records, decision models, and regional offer intelligence.
 - Do not duplicate FrankX articles or present research-only conclusions as hands-on testing.
 - Do not publish prices without a verification timestamp and merchant-policy-compliant source.
