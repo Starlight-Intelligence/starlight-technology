@@ -23,7 +23,7 @@ Starlight Technology is the buying-intelligence and complete-system design platf
 
 ## Product boundaries
 
-- `frankx.ai/stack` owns Frank's personal “what I use and why” content.
+- `frankx.ai/stack` owns Frank's personal ÔÇ£what I use and whyÔÇØ content.
 - This repo owns market-wide comparisons, complete builds, evidence records, decision models, and regional offer intelligence.
 - Do not duplicate FrankX articles or present research-only conclusions as hands-on testing.
 - Do not publish prices without a verification timestamp and merchant-policy-compliant source.
@@ -56,3 +56,14 @@ Important visual changes require `design-loop-evidence.json`, desktop/mobile ins
 For product interfaces, editorial work and media, read the [Frontier Experience Constitution](https://github.com/Starlight-Intelligence/starlight-design-intelligence/blob/35c96d7fb4a75d879a92756e03ab5018228eea27/portfolio/frontier-experience-constitution.md), the [Starlight Technology design pack](https://github.com/Starlight-Intelligence/starlight-design-intelligence/blob/35c96d7fb4a75d879a92756e03ab5018228eea27/brand-packs/starlight-technology/DESIGN.md) and the relevant task in the [skill registry](https://github.com/Starlight-Intelligence/starlight-design-intelligence/blob/35c96d7fb4a75d879a92756e03ab5018228eea27/SKILLS.md#frontier-experience-routing).
 
 For a buying comparison, change one assumption and inspect how the recommendation changes. Verify the source, observation date and limitations. Attach the tested route, candidate revision and responsive evidence to the PR. The existing product, asset and release owners retain their decisions.
+
+## Skill spine
+
+Four owned skills are canonical. Read on demand, never inlined.
+
+- `ambition` - sizes the work before any work starts.
+- `spec-spine` - the only spec entry point; acceptance criteria a stranger can check.
+- `outside-judge` - the only authority on done; rung 1 (reading the diff) is not evidence.
+- `agent-loop` - PLAN -> BUILD -> VERIFY -> RECORD with a state file at `.loop/<slug>.md`.
+
+Ambition raises the standard, not the permissions. Money, credentials, publish, merge and delete stay with Frank.
