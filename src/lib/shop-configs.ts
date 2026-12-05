@@ -15,7 +15,27 @@ export const shopConfigs: Record<string, ShopConfig> = {
   "ugreen-dxp4800-plus": { checkedOn: "2026-10-20", rows: [["CPU", "Intel Pentium Gold 8505"], ["Memory", "8 GB DDR5, expandable to 64 GB"], ["Network", "1 × 10 GbE + 1 × 2.5 GbE"], ["Storage", "4 bays + 2 M.2 NVMe; 144 TB raw maximum"]] },
   "samsung-990-pro-2tb": { checkedOn: "2026-10-20", rows: [["Interface", "PCIe 4.0 x4, NVMe 2.0, M.2 2280"], ["Sequential", "Up to 7,450 MB/s read, 6,900 write"], ["Warranty", "5 years or 1,200 TBW"]] },
   "elgato-stream-deck-plus": { checkedOn: "2026-10-20", rows: [["Controls", "8 LCD keys, 4 push dials"], ["Touch panel", "108 × 14 mm LCD strip"], ["Connection", "USB-C, USB 3.0 port recommended"]] },
-  "rode-podmic-usb": { checkedOn: "2026-10-20", rows: [["Capsule", "Dynamic"], ["Outputs", "XLR and USB-C"], ["Processing", "On-board APHEX DSP, headphone out"]] }
+  "rode-podmic-usb": { checkedOn: "2026-10-20", rows: [["Capsule", "Dynamic"], ["Outputs", "XLR and USB-C"], ["Processing", "On-board APHEX DSP, headphone out"]] },
+  "valve-steam-deck-oled": {
+    checkedOn: "2026-12-05",
+    select: "Choose the 512 GB or 1 TB OLED model after confirming how much local storage your games require.",
+    rows: [
+      ["Display", "7.4-inch HDR OLED, up to 90 Hz"],
+      ["Resolution", "1280 × 800"],
+      ["Storage options", "512 GB or 1 TB NVMe SSD"],
+      ["Operating system", "SteamOS 3"],
+    ],
+  },
+  "meta-quest-3": {
+    checkedOn: "2026-12-05",
+    select: "Confirm the listing says Quest 3 and check the storage configuration before ordering.",
+    rows: [
+      ["Chip", "Snapdragon XR2 Gen 2"],
+      ["Displays", "2064 × 2208 pixels per eye"],
+      ["Optics", "Pancake lenses"],
+      ["Listed storage", "512 GB"],
+    ],
+  },
 };
 
 export interface ShopAlternative { slug: string; tradeoff: string; }
