@@ -1,3 +1,4 @@
+import { checkoutHref, getProduct, offerPresentation } from "@/lib/products";
 import Link from "next/link";
 import styles from "./infrastructure.module.css";
 
@@ -11,6 +12,7 @@ const links = [
 ] as const;
 
 export function InfrastructureNav() {
+  const blueprint = getProduct("infrastructure-blueprint");
   return (
     <nav className={styles.localNav} aria-label="Infrastructure Partnership OS">
       <Link className={styles.localBrand} href="/infrastructure">
@@ -20,7 +22,7 @@ export function InfrastructureNav() {
       <div className={styles.localLinks}>
         {links.map(([label, href]) => <Link href={href} key={href}>{label}</Link>)}
       </div>
-      <Link className={styles.localCta} href="/checkout/infrastructure-blueprint">Commission blueprint</Link>
+      {blueprint && <a className={styles.localCta} href={checkoutHref(blueprint)}>{offerPresentation(blueprint).cta}</a>}
     </nav>
   );
 }

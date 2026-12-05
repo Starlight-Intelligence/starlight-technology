@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { checkoutHref, digitalProducts, saasTiers, serviceProducts } from "@/lib/products";
+import Image from "next/image";
+import { comparisons } from "@/lib/content";
+import { getShopPhoto } from "@/lib/shop-photos";
+import styles from "./pricing.module.css";
+import { checkoutHref, offerPresentation, digitalProducts, saasTiers, serviceProducts } from "@/lib/products";
 
 export const metadata: Metadata = {
   title: "Pricing",
@@ -14,23 +18,46 @@ export const metadata: Metadata = {
 };
 
 export default function PricingPage() {
+  const example = comparisons.find((item) => item.slug === "rtx-5080-vs-5090-local-ai");
+  const photo = getShopPhoto("nvidia-rtx-5090");
   return (
     <div className="shell pricing-page">
-      <section className="pricing-hero page-header">
-        <p className="eyebrow">SaaS + digital + B2B systems</p>
-        <h1>Membership for buyers. Blueprints when the decision carries capital.</h1>
-        <p className="lede">Free library forever. Subscribe for decision models and alerts. Commission fixed-scope work when hardware, organisations, contracts or financing must close together.</p>
-      </section>
-      <div className="tier-grid">
+      <header className={styles.intro}>
+        <div className={styles.copy}>
+          <p className="eyebrow">Pricing</p>
+          <h1>Buying support for your next build.</h1>
+          <p>Start with a free system comparison. For a decision that needs a second pair of eyes, explore the briefs and memberships below.</p>
+          <a href="#plans" className="button button-quiet">Compare plans</a>
+        </div>
+        {example && photo && (
+          <figure className={styles.plate}>
+            <div className={styles.image}>
+              <Image src={photo.src} alt={photo.alt} width={photo.width} height={photo.height}
+                sizes="(max-width: 760px) 90vw, 40vw" loading="eager" />
+            </div>
+            <figcaption>
+              <p className="eyebrow">Free comparison · local AI</p>
+              <Link className={styles.example} href={`/compare/${example.slug}`}>
+                RTX 5080 or RTX 5090? <span aria-hidden="true">→</span>
+              </Link>
+              <p className={styles.credit}>
+                Palit RTX 5090 photographed by <a href={photo.sourceUrl}>{photo.author}</a> · <a href={photo.licenseUrl}>{photo.license}</a>.
+                {" "}{photo.changes}
+              </p>
+            </figcaption>
+          </figure>
+        )}
+      </header>
+      <div className="tier-grid" id="plans">
         {saasTiers.map((tier) => (
           <article className={`tier-card${tier.featured ? " is-featured" : ""}`} key={tier.id}>
-            {tier.featured ? <span className="tier-badge">SaaS</span> : null}
+            {tier.featured ? <span className="tier-badge">{offerPresentation(tier).status}</span> : null}
             <p className="eyebrow">{tier.billing === "free" ? "Free" : "Monthly"}</p>
             <h2>{tier.name}</h2>
-            <p className="tier-price">{tier.priceLabel}{tier.billing === "month" ? <small> / mo</small> : null}</p>
+            <p className="tier-price">{offerPresentation(tier).price}{tier.billing === "month" ? <small> / mo</small> : null}</p>
             <p>{tier.summary}</p>
             <ul>{tier.includes.map((i) => <li key={i}>{i}</li>)}</ul>
-            <a className="button button-primary" href={checkoutHref(tier)}>{tier.cta}</a>
+            <a className="button button-primary" href={checkoutHref(tier)}>{offerPresentation(tier).cta}</a>
           </article>
         ))}
       </div>
@@ -41,10 +68,10 @@ export default function PricingPage() {
             <article className="sku-card" key={sku.id}>
               <div className="sku-meta"><span className="sku-chip digital">Digital</span><span className="sku-chip">One-time</span></div>
               <h3>{sku.name}</h3>
-              <p className="tier-price">{sku.priceLabel}</p>
+              <p className="tier-price">{offerPresentation(sku).price}</p>
               <p>{sku.summary}</p>
               <ul>{sku.includes.map((i) => <li key={i}>{i}</li>)}</ul>
-              <a className="button button-primary" href={checkoutHref(sku)}>{sku.cta}</a>
+              <a className="button button-primary" href={checkoutHref(sku)}>{offerPresentation(sku).cta}</a>
             </article>
           ))}
         </div>
@@ -56,10 +83,10 @@ export default function PricingPage() {
             <article className="sku-card" key={sku.id}>
               <div className="sku-meta"><span className="sku-chip digital">B2B service</span><span className="sku-chip">Fixed scope</span></div>
               <h3>{sku.name}</h3>
-              <p className="tier-price">{sku.priceLabel}</p>
+              <p className="tier-price">{offerPresentation(sku).price}</p>
               <p>{sku.summary}</p>
               <ul>{sku.includes.map((i) => <li key={i}>{i}</li>)}</ul>
-              <a className="button button-primary" href={checkoutHref(sku)}>{sku.cta}</a>
+              <a className="button button-primary" href={checkoutHref(sku)}>{offerPresentation(sku).cta}</a>
               <Link className="button" href={sku.productPath}>Inspect system first</Link>
             </article>
           ))}
@@ -68,9 +95,9 @@ export default function PricingPage() {
       <section className="method-callout" style={{ marginTop: "3rem" }}>
         <div>
           <p className="eyebrow">Fulfillment</p>
-          <h2>Polar for self-serve. Commercial invoice and SOW for B2B.</h2>
+          <h2>What happens after an enquiry?</h2>
         </div>
-        <p>Commercial links never rewrite the recommendation. B2B work begins only after scope, entities, evidence access, reliance boundaries and acceptance are explicit.</p>
+        <p>A waitlist enquiry opens an email draft. For infrastructure projects, agree the scope, deliverables and acceptance criteria before commissioning work.</p>
         <Link className="button button-primary" href="/infrastructure">Inspect Infrastructure OS</Link>
       </section>
     </div>

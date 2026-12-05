@@ -1,0 +1,40 @@
+{
+  "status": "draft",
+  "route": "/pricing",
+  "baseline": "https://starlight.technology/pricing",
+  "production_deployment": "dpl_9tmrMypM6NjsYMXPHhJuSDkN6x5p",
+  "production_commit": "6c70082306853e480056371fe0b49c60650f6a69",
+  "candidate_source": "Next.js production build, pnpm verify, branch codex/technology-buyer-journey-20261128",
+  "capture_date": "2026-11-28",
+  "source_choices": [
+    "Existing hardware comparison /compare/rtx-5080-vs-5090-local-ai",
+    "Existing Palit RTX 5090 image record in src/lib/shop-photos.ts with photographer, license, original and modification credits",
+    "Existing Tech brand pack and evidence-led buying direction"
+  ],
+  "comparisons": [
+    {
+      "file": "pricing-1440.webp",
+      "source_css_viewport": [
+        1440,
+        900
+      ],
+      "sha256": "3c5fe490d8696cb9f64ca127b8f8552ab9a31ae57abb6fa04bc45b06aa6f5621"
+    },
+    {
+      "file": "pricing-390.webp",
+      "source_css_viewport": [
+        390,
+        844
+      ],
+      "sha256": "afdfcea2851207698c8d136c1e1c1daaecfd6ea0811bde0b5a5c9caa4259631b"
+    }
+  ],
+  "independent_observations": [
+    "390px and 1440px browser tests verified a real comparison, selected travel build, five planned offer links and order help without an unauthenticated purchase claim.",
+    "The draft originally used an arrow that rendered as a blue emoji. The candidate now uses a text arrow."
+  ],
+  "not_verified": [
+    "Live sale, fulfillment, membership activation and revenue impact",
+    "Flagship release signoff and downstream production deployment"
+  ]
+}

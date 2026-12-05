@@ -119,6 +119,15 @@ export const serviceProducts: ProductSku[] = [
 
 const allProducts = [...saasTiers, ...digitalProducts, ...serviceProducts];
 export function getProduct(id: string) { return allProducts.find((p) => p.id === id); }
+export function offerPresentation(sku: ProductSku) {
+  const waitlist = sku.billing !== "free" && !paymentUrl(sku);
+  return {
+    cta: waitlist ? "View waitlist details" : sku.cta,
+    price: waitlist ? `Proposed ${sku.priceLabel}` : sku.priceLabel,
+    status: waitlist ? "Planned" : "Available",
+  };
+}
+
 export function checkoutHref(sku: ProductSku): string {
   if (sku.billing === "free") return sku.productPath;
   return paymentUrl(sku) ?? `/checkout/${sku.id}`;

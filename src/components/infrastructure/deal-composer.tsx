@@ -111,7 +111,7 @@ export function DealComposer() {
 
         <p className={styles.riskLine}><ContractIcon />{result.riskPosture}</p>
         <div className={styles.resultActions}>
-          <Link className={styles.primaryAction} href="/checkout/infrastructure-blueprint">Commission the Blueprint <ArrowIcon /></Link>
+          <Link className={styles.primaryAction} href="/checkout/infrastructure-blueprint">Check blueprint availability <ArrowIcon /></Link>
           <a className={styles.secondaryAction} href={`mailto:hello@frankx.ai?subject=${encodeURIComponent("Infrastructure Partnership Blueprint")}&body=${encodeURIComponent(memo)}`}>Send structure for review</a>
         </div>
       </section>

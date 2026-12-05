@@ -25,7 +25,7 @@ export function RigFinder() {
     setInput(next);
   };
 
-  return <section className="finder" aria-labelledby="finder-title">
+  return <section id="system-finder" className="finder" aria-labelledby="finder-title">
     <div className="finder-head"><span>01 / DECISION STARTER</span><span>Rules-based · no generated prices</span></div>
     <h2 id="finder-title">Find the first system direction</h2>
     <div className="finder-grid">

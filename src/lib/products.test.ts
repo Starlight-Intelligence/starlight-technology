@@ -1,5 +1,5 @@
 import { describe, expect, it, vi, afterEach } from "vitest";
-import { getProduct, checkoutHref, ProductSku } from "./products";
+import { getProduct, checkoutHref, offerPresentation, ProductSku } from "./products";
 
 describe("getProduct", () => {
   it("should return a product for a valid id", () => {
@@ -142,5 +142,24 @@ describe("checkoutHref", () => {
     };
 
     expect(checkoutHref(sku)).toBe(`/checkout/${sku.id}`);
+  });
+});
+
+describe("offerPresentation", () => {
+  it("keeps the free library actionable and labels unreleased prices", () => {
+    const free = getProduct("tech-free")!;
+    const paid = getProduct("tech-studio")!;
+    expect(offerPresentation(free)).toEqual({ cta: free.cta, price: free.priceLabel, status: "Available" });
+    expect(offerPresentation(paid)).toEqual({ cta: "View waitlist details", price: "Proposed €29", status: "Planned" });
+  });
+
+  it("shows the purchase action only with a passed gate and a payment destination", () => {
+    const sku = { ...getProduct("tech-studio")!, gatePassed: true };
+    vi.stubEnv(sku.checkoutEnvKey!, "https://example.com/checkout");
+    try {
+      expect(offerPresentation(sku)).toEqual({ cta: sku.cta, price: sku.priceLabel, status: "Available" });
+    } finally {
+      vi.unstubAllEnvs();
+    }
   });
 });
