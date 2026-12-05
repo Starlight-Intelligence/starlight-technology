@@ -1,0 +1,15 @@
+{
+  "feature": "Gaming Galaxy catalog and comparison",
+  "route": "/gaming-galaxy",
+  "baselineSource": "72c6e460345761835d3904f85293e987de8e3c89",
+  "designKernel": "35c96d7fb4a75d879a92756e03ab5018228eea27",
+  "reference": "Gaming Galaxy W01–W16 concept boards, used for layout and decision priorities",
+  "media": {
+    "hero": "NVIDIA DGX Spark Wikimedia Commons photograph already admitted to the shop photo registry",
+    "evidence": "public/images/products/nvidia-dgx-spark.jpg.vis.provenance.json",
+    "exactModelOnly": true
+  },
+  "browserEvidence": "Desktop and mobile captures, accessibility results and the exact-head verifier verdict are attached to the review record.",
+  "commercialScope": "Manufacturer evidence, approved offer resolution and a guest shortlist. Customer payments and fulfillment remain gated by the existing digital commerce release.",
+  "publication": "Separate scoped authorization and authenticated review are required."
+}
