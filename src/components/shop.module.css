@@ -1,9 +1,10 @@
-.shop { --shop-line: #2b342e; font-family: var(--font-body), Arial, sans-serif; padding-bottom: 72px; }
+.shop { overflow-wrap: anywhere; --shop-line: #2b342e; font-family: var(--font-body), Arial, sans-serif; padding-bottom: 72px; }
 .shop h1, .shop h2, .shop h3 { text-wrap: balance; }
 .hero { display: grid; grid-template-columns: 1.2fr .8fr; gap: 64px; align-items: center; padding-block: 80px 92px; }
 .hero h1 { margin: 0; font-size: clamp(3.2rem, 6.2vw, 5.8rem); line-height: .99; letter-spacing: -.065em; font-weight: 550; }
 .hero h1 em { color: var(--signal); font-style: normal; }
 .lede { max-width: 550px; color: var(--muted); font-size: clamp(1.06rem, 1.7vw, 1.2rem); line-height: 1.65; margin-top: 26px; }
+.heroActions > a { max-width: 100%; }
 .heroActions { display: flex; flex-wrap: wrap; gap: 12px; margin-block: 30px 26px; }
 .disclosure { max-width: 490px; color: var(--muted); font-size: .76rem; }
 .disclosure a { white-space: nowrap; }
@@ -79,10 +80,10 @@
 .tableWrap th:first-child { width: 130px; }
 .tableWrap td { color: var(--muted); }
 .tableWrap th button { display: block; margin-top: 12px; border: 0; padding: 6px 0; background: transparent; color: var(--muted); font-size: .7rem; text-decoration: underline; cursor: pointer; }
-.bottomCallout { display: flex; justify-content: space-between; gap: 40px; align-items: center; padding: 45px 0; margin-top: 52px; border-block: 1px solid var(--shop-line); }
+.bottomCallout { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px; align-items: center; padding: 45px 0; margin-top: 52px; border-block: 1px solid var(--shop-line); }
 .bottomCallout h2 { margin: 0; font-size: clamp(1.9rem, 4vw, 3.3rem); letter-spacing: -.055em; line-height: 1.07; font-weight: 500; }
 .bottomCallout p:not(.eyebrow) { color: var(--muted); max-width: 570px; font-size: .9rem; }
-.bottomCallout > a { flex-shrink: 0; }
+.bottomCallout > a { max-width: 100%; }
 .shopFootnote { display: grid; grid-template-columns: 1fr 1fr; gap: 35px; padding-top: 22px; font-size: .73rem; color: var(--muted); }
 .breadcrumb { display: flex; gap: 15px; color: var(--muted); padding-top: 35px; font-size: .75rem; }
 .evidence { font: .67rem/1.8 var(--font-mono), monospace; color: var(--muted); }
