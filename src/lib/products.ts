@@ -12,6 +12,9 @@ export interface ProductSku {
   cta: string;
   featured?: boolean;
   checkoutEnvKey?: string;
+  // The provider hostname is part of the reviewed release evidence. A passed
+  // gate and configured URL are insufficient without an exact host allowlist.
+  checkoutAllowedHosts?: string[];
   // Waitlist-first (starlight AGENTS.md §5c): payment opens only for a SKU with a release-gate PASS receipt.
   gatePassed?: boolean;
   productPath: string;
@@ -134,7 +137,14 @@ export function checkoutHref(sku: ProductSku): string {
 }
 
 export function paymentUrl(sku: ProductSku): string | undefined {
-  if (!sku.gatePassed || !sku.checkoutEnvKey) return undefined;
-  const url = process.env[sku.checkoutEnvKey];
-  return url?.startsWith("http") ? url : undefined;
+  if (!sku.gatePassed || !sku.checkoutEnvKey || !sku.checkoutAllowedHosts?.length) return undefined;
+  const href = process.env[sku.checkoutEnvKey];
+  if (!href || href !== href.trim()) return undefined;
+  try {
+    const url = new URL(href);
+    if (url.protocol !== "https:" || url.username || url.password || url.port || !sku.checkoutAllowedHosts.includes(url.hostname)) return undefined;
+    return href;
+  } catch {
+    return undefined;
+  }
 }
