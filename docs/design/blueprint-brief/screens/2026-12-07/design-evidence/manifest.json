@@ -1,0 +1,221 @@
+{
+  "base_url": "http://127.0.0.1:3210",
+  "routes": [
+    "/",
+    "/blueprint",
+    "/builds",
+    "/shop",
+    "/compare",
+    "/workstation-lab"
+  ],
+  "viewports": [
+    "375x812",
+    "768x1024",
+    "1440x900"
+  ],
+  "device_scale_factor": 1,
+  "commit": "2187d50e714d4b4506ce92d468e521c33137dac0",
+  "run_id": "47894745627",
+  "captured_at": "2026-12-07T18:48:50.630Z",
+  "captures": [
+    {
+      "route": "/",
+      "width": 375,
+      "height": 812,
+      "status": 200,
+      "final_url": "http://127.0.0.1:3210/",
+      "viewport": "design-evidence/root/375x812-viewport.png",
+      "viewport_bytes": 41311,
+      "full": "design-evidence/root/375x812-full.png",
+      "full_bytes": 539336
+    },
+    {
+      "route": "/",
+      "width": 768,
+      "height": 1024,
+      "status": 200,
+      "final_url": "http://127.0.0.1:3210/",
+      "viewport": "design-evidence/root/768x1024-viewport.png",
+      "viewport_bytes": 102992,
+      "full": "design-evidence/root/768x1024-full.png",
+      "full_bytes": 610574
+    },
+    {
+      "route": "/",
+      "width": 1440,
+      "height": 900,
+      "status": 200,
+      "final_url": "http://127.0.0.1:3210/",
+      "viewport": "design-evidence/root/1440x900-viewport.png",
+      "viewport_bytes": 184995,
+      "full": "design-evidence/root/1440x900-full.png",
+      "full_bytes": 640720
+    },
+    {
+      "route": "/blueprint",
+      "width": 375,
+      "height": 812,
+      "status": 200,
+      "final_url": "http://127.0.0.1:3210/blueprint",
+      "viewport": "design-evidence/blueprint/375x812-viewport.png",
+      "viewport_bytes": 53641,
+      "full": "design-evidence/blueprint/375x812-full.png",
+      "full_bytes": 173545
+    },
+    {
+      "route": "/blueprint",
+      "width": 768,
+      "height": 1024,
+      "status": 200,
+      "final_url": "http://127.0.0.1:3210/blueprint",
+      "viewport": "design-evidence/blueprint/768x1024-viewport.png",
+      "viewport_bytes": 118921,
+      "full": "design-evidence/blueprint/768x1024-full.png",
+      "full_bytes": 196609
+    },
+    {
+      "route": "/blueprint",
+      "width": 1440,
+      "height": 900,
+      "status": 200,
+      "final_url": "http://127.0.0.1:3210/blueprint",
+      "viewport": "design-evidence/blueprint/1440x900-viewport.png",
+      "viewport_bytes": 105869,
+      "full": "design-evidence/blueprint/1440x900-full.png",
+      "full_bytes": 234187
+    },
+    {
+      "route": "/builds",
+      "width": 375,
+      "height": 812,
+      "status": 200,
+      "final_url": "http://127.0.0.1:3210/builds",
+      "viewport": "design-evidence/builds/375x812-viewport.png",
+      "viewport_bytes": 43701,
+      "full": "design-evidence/builds/375x812-full.png",
+      "full_bytes": 103152
+    },
+    {
+      "route": "/builds",
+      "width": 768,
+      "height": 1024,
+      "status": 200,
+      "final_url": "http://127.0.0.1:3210/builds",
+      "viewport": "design-evidence/builds/768x1024-viewport.png",
+      "viewport_bytes": 67449,
+      "full": "design-evidence/builds/768x1024-full.png",
+      "full_bytes": 106321
+    },
+    {
+      "route": "/builds",
+      "width": 1440,
+      "height": 900,
+      "status": 200,
+      "final_url": "http://127.0.0.1:3210/builds",
+      "viewport": "design-evidence/builds/1440x900-viewport.png",
+      "viewport_bytes": 100473,
+      "full": "design-evidence/builds/1440x900-full.png",
+      "full_bytes": 128966
+    },
+    {
+      "route": "/shop",
+      "width": 375,
+      "height": 812,
+      "status": 200,
+      "final_url": "http://127.0.0.1:3210/shop",
+      "viewport": "design-evidence/shop/375x812-viewport.png",
+      "viewport_bytes": 40207,
+      "full": "design-evidence/shop/375x812-full.png",
+      "full_bytes": 457065
+    },
+    {
+      "route": "/shop",
+      "width": 768,
+      "height": 1024,
+      "status": 200,
+      "final_url": "http://127.0.0.1:3210/shop",
+      "viewport": "design-evidence/shop/768x1024-viewport.png",
+      "viewport_bytes": 68417,
+      "full": "design-evidence/shop/768x1024-full.png",
+      "full_bytes": 418347
+    },
+    {
+      "route": "/shop",
+      "width": 1440,
+      "height": 900,
+      "status": 200,
+      "final_url": "http://127.0.0.1:3210/shop",
+      "viewport": "design-evidence/shop/1440x900-viewport.png",
+      "viewport_bytes": 91182,
+      "full": "design-evidence/shop/1440x900-full.png",
+      "full_bytes": 439463
+    },
+    {
+      "route": "/compare",
+      "width": 375,
+      "height": 812,
+      "status": 200,
+      "final_url": "http://127.0.0.1:3210/compare",
+      "viewport": "design-evidence/compare/375x812-viewport.png",
+      "viewport_bytes": 47551,
+      "full": "design-evidence/compare/375x812-full.png",
+      "full_bytes": 108301
+    },
+    {
+      "route": "/compare",
+      "width": 768,
+      "height": 1024,
+      "status": 200,
+      "final_url": "http://127.0.0.1:3210/compare",
+      "viewport": "design-evidence/compare/768x1024-viewport.png",
+      "viewport_bytes": 72881,
+      "full": "design-evidence/compare/768x1024-full.png",
+      "full_bytes": 114635
+    },
+    {
+      "route": "/compare",
+      "width": 1440,
+      "height": 900,
+      "status": 200,
+      "final_url": "http://127.0.0.1:3210/compare",
+      "viewport": "design-evidence/compare/1440x900-viewport.png",
+      "viewport_bytes": 88306,
+      "full": "design-evidence/compare/1440x900-full.png",
+      "full_bytes": 144974
+    },
+    {
+      "route": "/workstation-lab",
+      "width": 375,
+      "height": 812,
+      "status": 200,
+      "final_url": "http://127.0.0.1:3210/workstation-lab",
+      "viewport": "design-evidence/workstation-lab/375x812-viewport.png",
+      "viewport_bytes": 47541,
+      "full": "design-evidence/workstation-lab/375x812-full.png",
+      "full_bytes": 147406
+    },
+    {
+      "route": "/workstation-lab",
+      "width": 768,
+      "height": 1024,
+      "status": 200,
+      "final_url": "http://127.0.0.1:3210/workstation-lab",
+      "viewport": "design-evidence/workstation-lab/768x1024-viewport.png",
+      "viewport_bytes": 95680,
+      "full": "design-evidence/workstation-lab/768x1024-full.png",
+      "full_bytes": 152139
+    },
+    {
+      "route": "/workstation-lab",
+      "width": 1440,
+      "height": 900,
+      "status": 200,
+      "final_url": "http://127.0.0.1:3210/workstation-lab",
+      "viewport": "design-evidence/workstation-lab/1440x900-viewport.png",
+      "viewport_bytes": 79081,
+      "full": "design-evidence/workstation-lab/1440x900-full.png",
+      "full_bytes": 143724
+    }
+  ],
+  "failures": []
+}
