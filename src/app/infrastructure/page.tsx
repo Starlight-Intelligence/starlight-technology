@@ -44,7 +44,7 @@ export default function InfrastructurePage() {
     name: "Starlight Infrastructure Partnership Blueprint",
     provider: { "@type": "Organization", name: "Starlight Intelligence" },
     description: "A fixed-scope underwriting and operating architecture for joint AI infrastructure partnerships.",
-    offers: checkout ? { "@type": "Offer", price: "6500", priceCurrency: "EUR", url: checkout } : undefined
+    offers: checkout ? { "@type": "Offer", price: "6500", priceCurrency: "EUR", url: "https://starlight.technology/checkout/infrastructure-blueprint" } : undefined
   };
 
   return (

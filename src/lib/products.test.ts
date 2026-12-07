@@ -84,6 +84,7 @@ describe("checkoutHref", () => {
       includes: [],
       cta: "cta",
       checkoutEnvKey: "NEXT_PUBLIC_POLAR_TECH_STUDIO_URL",
+      checkoutAllowedHosts: ["example.com"],
       gatePassed: false,
       productPath: "/app"
     };
@@ -104,6 +105,8 @@ describe("checkoutHref", () => {
       includes: [],
       cta: "cta",
       checkoutEnvKey: "NEXT_PUBLIC_POLAR_TECH_STUDIO_URL",
+      checkoutAllowedHosts: ["example.com"],
+      gatePassed: true,
       productPath: "/app"
     };
 
@@ -123,6 +126,8 @@ describe("checkoutHref", () => {
       includes: [],
       cta: "cta",
       checkoutEnvKey: "NEXT_PUBLIC_POLAR_TECH_STUDIO_URL",
+      checkoutAllowedHosts: ["example.com"],
+      gatePassed: true,
       productPath: "/app"
     };
 
@@ -139,6 +144,8 @@ describe("checkoutHref", () => {
       summary: "summary",
       includes: [],
       cta: "cta",
+      checkoutAllowedHosts: ["example.com"],
+      gatePassed: true,
       productPath: "/path"
     };
 
@@ -147,6 +154,8 @@ describe("checkoutHref", () => {
 
   it.each([
     "http://example.com/checkout",
+    "https:example.com/checkout",
+    "https:payments.example/checkout",
     "https://example.com.evil.test/checkout",
     "https://user:pass@example.com/checkout",
     "https://example.com:8443/checkout",
@@ -170,6 +179,26 @@ describe("checkoutHref", () => {
     };
 
     expect(checkoutHref(sku)).toBe(`/checkout/${sku.id}`);
+  });
+
+  it("returns the normalized approved URL instead of raw environment text", () => {
+    process.env.NEXT_PUBLIC_POLAR_TECH_STUDIO_URL = "https://example.com/<checkout>";
+    const sku: ProductSku = {
+      id: "tech-studio",
+      name: "Tech Studio",
+      kind: "saas",
+      billing: "month",
+      priceLabel: "29",
+      summary: "summary",
+      includes: [],
+      cta: "cta",
+      checkoutEnvKey: "NEXT_PUBLIC_POLAR_TECH_STUDIO_URL",
+      checkoutAllowedHosts: ["example.com"],
+      gatePassed: true,
+      productPath: "/app",
+    };
+
+    expect(checkoutHref(sku)).toBe("https://example.com/%3Ccheckout%3E");
   });
 
   it("should reject a payment URL when no reviewed host allowlist exists", () => {

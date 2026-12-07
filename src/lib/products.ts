@@ -139,11 +139,11 @@ export function checkoutHref(sku: ProductSku): string {
 export function paymentUrl(sku: ProductSku): string | undefined {
   if (!sku.gatePassed || !sku.checkoutEnvKey || !sku.checkoutAllowedHosts?.length) return undefined;
   const href = process.env[sku.checkoutEnvKey];
-  if (!href || href !== href.trim()) return undefined;
+  if (!href || href !== href.trim() || !href.startsWith("https://")) return undefined;
   try {
     const url = new URL(href);
     if (url.protocol !== "https:" || url.username || url.password || url.port || !sku.checkoutAllowedHosts.includes(url.hostname)) return undefined;
-    return href;
+    return url.href;
   } catch {
     return undefined;
   }
