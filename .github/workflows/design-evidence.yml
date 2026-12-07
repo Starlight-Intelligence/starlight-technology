@@ -1,0 +1,289 @@
+name: Design Evidence
+
+# Manual-only rendered evidence. Everything happens inside the runner: this
+# workflow checks out the ref it was dispatched against, builds it, serves it
+# locally on a fixed port, and captures with Playwright. It never reaches a
+# deployed URL and needs no secret beyond the default GITHUB_TOKEN that artifact
+# upload uses.
+#
+# GitHub only dispatches a workflow that exists on the default branch, so this
+# file lives on main. Dispatch it against a PR branch with:
+#   gh workflow run design-evidence.yml --ref <branch>
+#
+# There is no push trigger, no pull_request trigger and no schedule. Every run is
+# named by an operator.
+
+on:
+  workflow_dispatch:
+    inputs:
+      routes:
+        description: 'Comma-separated routes to capture. Defaults to the core buying surfaces.'
+        required: false
+        default: '/,/blueprint,/builds,/shop,/compare,/workstation-lab'
+        type: string
+
+concurrency:
+  group: design-evidence-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  PORT: '3210'
+  BASE_URL: 'http://127.0.0.1:3210'
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      # No `ref:` — a workflow_dispatch checkout resolves to the ref the operator
+      # named, which is the branch under review.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@0977fd99725f1db4007ccb2928dbb4e90d06cc86
+        with: { version: 10.15.1 }
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+        timeout-minutes: 8
+
+      # This only downloads the Chromium build that matches the repository's
+      # pinned @playwright/test. No second browser stack is added.
+      - name: Install Chromium
+        run: pnpm exec playwright install --with-deps chromium
+        timeout-minutes: 6
+
+      - name: Production build
+        run: pnpm build
+        timeout-minutes: 10
+        env:
+          NEXT_PUBLIC_SITE_URL: ${{ env.BASE_URL }}
+
+      - name: Start production server
+        timeout-minutes: 4
+        run: |
+          set -euo pipefail
+          mkdir -p design-evidence
+          # Hermetic runtime values: no database, no merchant credentials and no
+          # real checkout links, so every surface renders from repository data.
+          # VERCEL_ENV stays unset so the catalog uses its local references.
+          PORT="$PORT" \
+          NEXT_PUBLIC_SITE_URL="$BASE_URL" \
+            pnpm start --port "$PORT" > design-evidence/server.log 2>&1 &
+          echo $! > design-evidence/server.pid
+
+          for i in $(seq 1 90); do
+            if curl -fsS -o /dev/null "$BASE_URL/"; then
+              echo "production server answered on $BASE_URL/ after ${i}s"
+              exit 0
+            fi
+            sleep 1
+          done
+
+          echo "::error::production server did not answer on $BASE_URL/ within 90s"
+          echo "---- server.log (tail) ----"
+          tail -n 80 design-evidence/server.log || true
+          exit 1
+
+      - name: Capture responsive evidence
+        timeout-minutes: 12
+        env:
+          ROUTES: ${{ inputs.routes }}
+          OUT_DIR: design-evidence
+        run: |
+          set -euo pipefail
+          # The script is written under the workspace so Node resolves the repo's
+          # own Playwright install; nothing new is committed to the branch.
+          mkdir -p .design-evidence-work
+          cat > .design-evidence-work/capture.mjs <<'NODE'
+          import { mkdirSync, statSync, writeFileSync } from 'node:fs'
+          import { join } from 'node:path'
+          import { chromium } from '@playwright/test'
+
+          const base = (process.env.BASE_URL || '').trim().replace(/\/+$/, '')
+          if (!base) {
+            console.error('BASE_URL is required')
+            process.exit(2)
+          }
+
+          const routes = (process.env.ROUTES || '')
+            .split(',')
+            .map((route) => route.trim())
+            .filter(Boolean)
+          if (routes.length === 0) {
+            console.error('ROUTES is required')
+            process.exit(2)
+          }
+
+          const outDir = process.env.OUT_DIR || 'design-evidence'
+          mkdirSync(outDir, { recursive: true })
+
+          // The three widths the design review asked for at a 1:1 pixel ratio, so
+          // the PNG is the layout and not a retina upscale.
+          const viewports = [
+            { label: '375x812', width: 375, height: 812 },
+            { label: '768x1024', width: 768, height: 1024 },
+            { label: '1440x900', width: 1440, height: 900 },
+          ]
+
+          const slugify = (route) => {
+            const slug = route
+              .replace(/^\//, '')
+              .replace(/[^a-z0-9]+/gi, '-')
+              .replace(/-+/g, '-')
+              .replace(/^-|-$/g, '')
+            return slug || 'root'
+          }
+
+          const browser = await chromium.launch()
+          const failures = []
+          const shots = []
+
+          for (const route of routes) {
+            const url = base + route
+            for (const viewport of viewports) {
+              // Reduced motion gives the complete static composition instead of a
+              // frame caught mid-transition, which is what a layout review needs.
+              const context = await browser.newContext({
+                viewport: { width: viewport.width, height: viewport.height },
+                screen: { width: viewport.width, height: viewport.height },
+                deviceScaleFactor: 1,
+                reducedMotion: 'reduce',
+                colorScheme: 'light',
+                isMobile: viewport.width < 768,
+                hasTouch: viewport.width < 768,
+              })
+              const page = await context.newPage()
+              const dir = join(outDir, slugify(route))
+              const viewportFile = join(dir, `${viewport.label}-viewport.png`)
+              const fullFile = join(dir, `${viewport.label}-full.png`)
+              try {
+                const response = await page.goto(url, { waitUntil: 'load', timeout: 60_000 })
+                const status = response ? response.status() : 0
+                const finalUrl = page.url()
+
+                if (status >= 400) {
+                  throw new Error(`${url} answered HTTP ${status} (${finalUrl})`)
+                }
+
+                await page
+                  .waitForFunction(
+                    () => Boolean(document.fonts) && document.fonts.status === 'loaded',
+                    null,
+                    { timeout: 20_000 },
+                  )
+                  .catch(() => {})
+                await page.waitForTimeout(1_200)
+
+                mkdirSync(dir, { recursive: true })
+                // Capture the viewport first so the full-page scroll cannot move the
+                // first-screen frame.
+                await page.screenshot({ path: viewportFile, animations: 'disabled', caret: 'hide' })
+                await page.screenshot({
+                  path: fullFile,
+                  fullPage: true,
+                  animations: 'disabled',
+                  caret: 'hide',
+                })
+
+                const record = {
+                  route,
+                  width: viewport.width,
+                  height: viewport.height,
+                  status,
+                  final_url: finalUrl,
+                  viewport: viewportFile,
+                  viewport_bytes: statSync(viewportFile).size,
+                  full: fullFile,
+                  full_bytes: statSync(fullFile).size,
+                }
+                shots.push(record)
+                console.log(
+                  `captured ${route} @ ${viewport.label} (${status}) viewport ${record.viewport_bytes}B, full ${record.full_bytes}B`,
+                )
+              } catch (error) {
+                failures.push(`${route} @ ${viewport.label}: ${error.message}`)
+                console.error(`FAILED ${route} @ ${viewport.label}: ${error.message}`)
+              } finally {
+                await context.close().catch(() => {})
+              }
+            }
+          }
+
+          await browser.close()
+
+          const manifest = {
+            base_url: base,
+            routes,
+            viewports: viewports.map((viewport) => `${viewport.width}x${viewport.height}`),
+            device_scale_factor: 1,
+            commit: process.env.GITHUB_SHA || null,
+            run_id: process.env.GITHUB_RUN_ID || null,
+            captured_at: new Date().toISOString(),
+            captures: shots,
+            failures,
+          }
+          writeFileSync(join(outDir, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n')
+
+          if (failures.length > 0) {
+            console.error(`\n${failures.length} capture(s) failed:`)
+            for (const failure of failures) console.error(`  - ${failure}`)
+            process.exit(1)
+          }
+          console.log(`\n${shots.length} captures written to ${outDir}`)
+          NODE
+          node .design-evidence-work/capture.mjs
+
+      - name: Stop production server
+        if: always()
+        run: |
+          if [ -f design-evidence/server.pid ]; then
+            kill "$(cat design-evidence/server.pid)" 2>/dev/null || true
+          fi
+          pkill -f "next start" 2>/dev/null || true
+
+      - name: Summarise evidence
+        if: always()
+        run: |
+          if [ -f design-evidence/manifest.json ]; then
+            node --input-type=module -e '
+              import { readFileSync, appendFileSync } from "node:fs";
+              const m = JSON.parse(readFileSync("design-evidence/manifest.json", "utf8"));
+              const lines = [
+                "### Design evidence",
+                "",
+                "- served from: `" + m.base_url + "` (built in the runner)",
+                "- commit: `" + (m.commit || "unknown") + "`",
+                "- widths: " + m.viewports.join(", ") + " at deviceScaleFactor 1",
+                "- captures: " + m.captures.length + ", failures: " + m.failures.length,
+                "",
+                "| route | width | status | viewport PNG | full PNG |",
+                "| --- | --- | --- | --- | --- |",
+              ];
+              for (const c of m.captures) {
+                lines.push("| " + c.route + " | " + c.width + " | " + c.status + " | " + (c.viewport_bytes / 1024).toFixed(0) + " KB | " + (c.full_bytes / 1024).toFixed(0) + " KB |");
+              }
+              if (m.failures.length) {
+                lines.push("", "**Failures**", "");
+                for (const f of m.failures) lines.push("- " + f);
+              }
+              appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join("\n") + "\n");
+            '
+          else
+            echo "No manifest was written; the capture step did not reach a page." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        continue-on-error: true
+        with:
+          name: design-evidence
+          path: design-evidence
+          if-no-files-found: warn
+          retention-days: 30
