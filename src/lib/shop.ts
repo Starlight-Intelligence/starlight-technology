@@ -1,6 +1,6 @@
-export const shopCategories = ["All", "Compute", "Storage", "Controls", "Audio"] as const;
+export const shopCategories = ["All", "Compute", "Storage", "Controls", "Audio", "Portable", "Immersive"] as const;
 type ShopCategory = Exclude<(typeof shopCategories)[number], "All">;
-export type HardwareShape = "workstation" | "gpu" | "nas" | "ssd" | "controller" | "microphone";
+export type HardwareShape = "workstation" | "gpu" | "nas" | "ssd" | "controller" | "microphone" | "handheld" | "headset";
 
 export interface ShopProduct {
   slug: string;
@@ -120,7 +120,39 @@ export const shopProducts: ShopProduct[] = [
     checks: ["Choose USB or XLR and verify the complete connection path.", "Check mounting, placement and monitoring requirements.", "Test the recording position in your room before spending on more processing."],
     sourceUrl: "https://rode.com/en-us/products/podmic-usb", verifiedOn: "2026-10-07", region: "Local retailers · verify region",
     affiliateEnvKey: "STARLIGHT_AFFILIATE_RODE_URL", buildPath: "/builds"
-  }
+  },
+  {
+    slug: "valve-steam-deck-oled", brand: "Valve", name: "Steam Deck OLED", category: "Portable", shape: "handheld",
+    role: "A handheld Steam library",
+    summary: "Valve lists a 7.4-inch OLED display with a refresh rate of up to 90 Hz and 512 GB or 1 TB of NVMe storage.",
+    fit: "The Steam games you care about support SteamOS, and you want to play away from a fixed setup.",
+    avoid: "A game or application you rely on requires an unsupported anti-cheat system, launcher or operating system.",
+    runtime: "SteamOS · check Deck compatibility for each title",
+    systemCost: "Choose storage for your installed library. Count a dock, monitor, extra controller or microSD card only when your setup needs one.",
+    checks: [
+      "Check Valve's Deck compatibility rating and notes for every must-play title.",
+      "Match the OLED listing and choose 512 GB or 1 TB.",
+      "Confirm destination, stock and returns directly with Valve.",
+    ],
+    sourceUrl: "https://www.steamdeck.com/nl/oled", verifiedOn: "2026-12-05", region: "Netherlands · confirm destination",
+    affiliateEnvKey: "STARLIGHT_AFFILIATE_STEAM_DECK_OLED_URL", buildPath: "/gaming-galaxy",
+  },
+  {
+    slug: "meta-quest-3", brand: "Meta", name: "Quest 3", category: "Immersive", shape: "headset",
+    role: "A standalone mixed-reality headset",
+    summary: "Meta lists a 512 GB Quest 3 with Snapdragon XR2 Gen 2, pancake optics and color passthrough.",
+    fit: "Your applications support Quest 3 and you want to use them on a headset that can run them independently.",
+    avoid: "You need a PC VR application and have yet to check its headset, host or connection requirements.",
+    runtime: "Meta Horizon OS · validate PC and connection requirements for PC VR",
+    systemCost: "Include any corrective lens inserts or fit accessories you need, plus a compatible PC and connection for PC VR use.",
+    checks: [
+      "Confirm Quest 3 support for the apps and games you plan to use.",
+      "Check fit, corrective lens requirements and the space available for play.",
+      "Match the Quest 3 listing and verify delivery and returns with Meta.",
+    ],
+    sourceUrl: "https://www.meta.com/nl/quest/quest-3/", verifiedOn: "2026-12-05", region: "Netherlands · confirm destination",
+    affiliateEnvKey: "STARLIGHT_AFFILIATE_QUEST_3_URL", buildPath: "/gaming-galaxy",
+  },
 ];
 
 export const studioKits = [
