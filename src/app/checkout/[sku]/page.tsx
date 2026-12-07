@@ -9,7 +9,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { sku } = await params;
   const product = getProduct(sku);
   return {
-    title: product ? `Checkout · ${product.name}` : "Checkout",
+    title: product ? `${paymentUrl(product) ? "Checkout" : "Waitlist"} · ${product.name}` : "Offer details",
     robots: { index: false, follow: false },
     alternates: { canonical: `/checkout/${sku}` }
   };
@@ -32,7 +32,7 @@ export default async function CheckoutPage({ params }: Props) {
 
   return (
     <div className="shell checkout-page">
-      <p className="eyebrow">Checkout · {product.kind}</p>
+      <p className="eyebrow">{payUrl ? "Checkout" : "Waitlist"} · {product.kind}</p>
       <h1>{product.name}</h1>
       <div className="checkout-card">
         <div className="checkout-summary">
@@ -46,13 +46,13 @@ export default async function CheckoutPage({ params }: Props) {
         ) : (
           <>
             <p className="checkout-note">
-              This isn&apos;t open for purchase yet. Join the waitlist and you&apos;ll hear when it opens.
+              This isn&apos;t open for purchase yet. Email us to request a launch notification.
             </p>
             <a
               className="button button-primary"
               href={`mailto:hello@frankx.ai?subject=${encodeURIComponent(`Waitlist: ${product.name}`)}&body=${encodeURIComponent(waitlistBody)}`}
             >
-              Join the waitlist
+              Email the waitlist request
             </a>
             {isService ? <Link className="button button-secondary" href="/infrastructure/contracts">Review contract architecture</Link> : null}
             <Link className="button button-secondary" href="/pricing">Back to pricing</Link>

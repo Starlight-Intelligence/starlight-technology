@@ -74,7 +74,7 @@ export default function OperatorPage() {
               {commercial.map(([offer, price, purpose]) => <div key={offer}><dt><strong>{offer}</strong><br />{purpose}</dt><dd>{price}</dd></div>)}
             </dl>
             <div className={styles.economicsNarrative}>
-              <h3>The first €6,500 protects the next €100,000.</h3>
+              <h3>Which commitments come before the equipment order?</h3>
               <p>The Blueprint is not discovery theatre. It decides whether a purchase should happen, which entity should own it, which contracts are triggered, how it attaches to the current IT estate, what the downside case is and how the result will be proven.</p>
               <p>Quoted ranges are product architecture, not promises. Final pricing follows scope, geography, systems, data sensitivity and specialist requirements.</p>
             </div>
@@ -92,7 +92,7 @@ export default function OperatorPage() {
             <tbody>{boundaries.map(([boundary, rule], index) => <tr key={boundary}><td>{boundary}</td><td>{rule}</td><td>{index < 2 ? "IP + data schedule" : index === 2 ? "Change order" : index === 3 ? "Service envelope" : "Reserved-rights clause"}</td><td><strong>{index === 3 ? "Founder capture" : "Unpriced control transfer"}</strong></td></tr>)}</tbody>
           </table>
           <div className={styles.heroActions}>
-            <Link className={styles.primaryAction} href="/checkout/infrastructure-blueprint">Start with a paid Blueprint <ArrowIcon /></Link>
+            <Link className={styles.primaryAction} href="/checkout/infrastructure-blueprint">Check blueprint availability <ArrowIcon /></Link>
             <Link className={styles.secondaryAction} href="/infrastructure/workspace">Inspect the post-sale control room</Link>
           </div>
           <SourceNote>German digitalisation and renewable-energy financing may be relevant to qualifying client-side investments, subject to the client&apos;s bank and advisers. Official starting points: <a href="https://www.kfw.de/inlandsfoerderung/Unternehmen/Innovation-und-Digitalisierung/F%C3%B6rderprodukte/ERP-F%C3%B6rderkredit-Digitalisierung-%28511-512%29/">KfW 511/512</a> and <a href="https://www.kfw.de/inlandsfoerderung/%C3%96ffentliche-Einrichtungen/Energie-Versorgung-und-Netze/F%C3%B6rderprodukte/Erneuerbare-Energien-%E2%80%93-Standard-%28270%29/">KfW 270</a>.</SourceNote>

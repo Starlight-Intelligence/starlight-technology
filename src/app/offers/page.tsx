@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { checkoutHref, digitalProducts, saasTiers } from "@/lib/products";
+import { checkoutHref, offerPresentation, digitalProducts, saasTiers } from "@/lib/products";
 
 export const metadata: Metadata = {
   title: "Offers",
@@ -13,15 +13,15 @@ export default function OffersPage() {
   return (
     <div className="shell page-header offers-page">
       <p className="eyebrow">Catalog</p>
-      <h1>SaaS membership + digital blueprints.</h1>
-      <p className="lede">See full comparison on <Link href="/pricing">pricing</Link>.</p>
+      <h1>Studio memberships and decision briefs</h1>
+      <p className="lede">Compare scope and availability on the <Link href="/pricing">pricing page</Link>.</p>
       <div className="offers-grid">
         {paid.map((p) => (
           <article className="offer-card" key={p.id}>
             <h2>{p.name}</h2>
-            <p className="offer-price">{p.priceLabel}{p.billing === "month" ? " / mo" : ""}</p>
+            <p className="offer-price">{offerPresentation(p).price}{p.billing === "month" ? " / mo" : ""}</p>
             <p>{p.summary}</p>
-            <a className="button button-primary" href={checkoutHref(p)}>{p.cta}</a>
+            <a className="button button-primary" href={checkoutHref(p)}>{offerPresentation(p).cta}</a>
           </article>
         ))}
       </div>

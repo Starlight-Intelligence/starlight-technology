@@ -5,6 +5,7 @@ import { InfrastructureFrame } from "@/components/infrastructure/frame";
 import { ArrowIcon, BankIcon, BuildingIcon, ComputeIcon, NetworkIcon, ShieldIcon, WarehouseIcon } from "@/components/infrastructure/icons";
 import { SectionHeading, SourceNote } from "@/components/infrastructure/section";
 import styles from "@/components/infrastructure/infrastructure.module.css";
+import { getProduct, paymentUrl } from "@/lib/products";
 import { dealModels, executionGates } from "@/lib/infrastructure";
 
 export const metadata: Metadata = {
@@ -35,13 +36,15 @@ const principles = [
 ] as const;
 
 export default function InfrastructurePage() {
+  const blueprint = getProduct("infrastructure-blueprint");
+  const checkout = blueprint && paymentUrl(blueprint);
   const schema = {
     "@context": "https://schema.org",
     "@type": "Service",
     name: "Starlight Infrastructure Partnership Blueprint",
     provider: { "@type": "Organization", name: "Starlight Intelligence" },
     description: "A fixed-scope underwriting and operating architecture for joint AI infrastructure partnerships.",
-    offers: { "@type": "Offer", price: "6500", priceCurrency: "EUR", url: "https://starlight.technology/checkout/infrastructure-blueprint" }
+    offers: checkout ? { "@type": "Offer", price: "6500", priceCurrency: "EUR", url: "https://starlight.technology/checkout/infrastructure-blueprint" } : undefined
   };
 
   return (
@@ -57,7 +60,7 @@ export default function InfrastructurePage() {
             <Link className={styles.secondaryAction} href="/infrastructure/workspace">Inspect the control room</Link>
           </div>
           <dl className={styles.heroProof}>
-            <div><dt>€6,500</dt><dd>fixed Phase 0 Partnership Blueprint</dd></div>
+            <div><dt>€6,500</dt><dd>{checkout ? "Phase 0 blueprint fee" : "proposed Phase 0 blueprint fee"}</dd></div>
             <div><dt>15 days</dt><dd>target decision cycle after complete inputs</dd></div>
             <div><dt>G0 → G6</dt><dd>stage gates from mandate to expansion</dd></div>
           </dl>
@@ -179,13 +182,13 @@ export default function InfrastructurePage() {
         <div>
           <p>Commission the underwriting before the machines: asset and workload map, IT integration design, three viable deal structures, contract matrix, sources-and-uses model, procurement sequence, risk register and 90-day pilot mandate.</p>
           <dl className={styles.offerTerms}>
-            <div><dt>Professional fee</dt><dd>€6,500 ex VAT</dd></div>
+            <div><dt>{checkout ? "Professional fee" : "Proposed fee"}</dt><dd>€6,500 ex VAT</dd></div>
             <div><dt>Target cycle</dt><dd>15 business days after complete inputs</dd></div>
             <div><dt>Purchase exposure</dt><dd>No hardware, debt or production access included</dd></div>
             <div><dt>Acceptance</dt><dd>Decision pack + executive review</dd></div>
           </dl>
           <div className={styles.heroActions}>
-            <Link className={styles.primaryAction} href="/checkout/infrastructure-blueprint">Commission the Blueprint <ArrowIcon /></Link>
+            <Link className={styles.primaryAction} href="/checkout/infrastructure-blueprint">Check blueprint availability <ArrowIcon /></Link>
             <Link className={styles.secondaryAction} href="/infrastructure/contracts">Review boundaries first</Link>
           </div>
         </div>
