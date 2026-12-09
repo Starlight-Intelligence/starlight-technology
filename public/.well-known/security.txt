@@ -1,0 +1,5 @@
+# Security policy for Starlight Technology. RFC 9116.
+Contact: https://starlight.technology/
+Expires: 2027-12-09T20:27:54Z
+Canonical: https://starlight.technology/.well-known/security.txt
+Preferred-Languages: en

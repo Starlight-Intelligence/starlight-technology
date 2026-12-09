@@ -43,6 +43,8 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={`${syne.variable} ${grotesk.variable} ${inter.variable} ${playfair.variable} ${mono.variable}`}>
+      <link rel="ai-catalog" type="application/json" href="/.well-known/ai-catalog.json" />
+      <link rel="alternate" type="text/plain" href="/llms.txt" title="Starlight Technology llms.txt" />
       <body>
         <a className="skip-link" href="#main">
           Skip to content
