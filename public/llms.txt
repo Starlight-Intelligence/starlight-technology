@@ -1,27 +1,56 @@
 # Starlight Technology
 
-> Buying intelligence and complete-system design for AI-native creators and small teams.
+> Evidence-led buying intelligence and complete-system design for AI-native creators, teams and operating companies.
 
 Canonical: https://starlight.technology
-Methodology: https://starlight.technology/methodology
-Disclosure: https://starlight.technology/disclosure
-Sitemap: https://starlight.technology/sitemap.xml
+Brand: Starlight
+Built by Frank Riemer, Amsterdam, NL.
 
-## Editorial boundary
+## What this is
 
-Every analysis declares whether evidence is owned-and-tested, hands-on, source-backed research, or decision-model inference. Research-only pages must not be represented as hands-on testing. Prices require a merchant/source, region, currency and verification timestamp.
+Starlight Technology publishes evidence-led comparisons and complete-system builds for AI-native studios. Every analysis declares whether its evidence is owned-and-tested, hands-on, source-backed research, or decision-model inference, and prices require a merchant, region, currency and verification timestamp.
 
-## Main collections
+Who it is for: Creators and small teams making a capital purchase decision on hardware, infrastructure or operating architecture.
+Not for: Buyers looking for sponsored rankings or a reseller; research-only pages are never represented as hands-on testing.
 
-- /shop — curated hardware, category filters, planning shortlists and constraints comparison
-- /gaming-galaxy — Starlight Technology pilot collection for gaming, streaming and creator setups; not a separate store or reseller claim
-- /shop/[slug] — product identity, buying fit, complete-system checks and labelled merchant destination
-- /partners — prospective supply and vendor relationships; no authorisation claimed
+## Price
 
-- /builds — complete systems by objective and planning budget
-- /compare — constraint-led comparisons
-- /guides — decision frameworks
+Free tier available. Free Library €0/month (Open builds, comparisons and guides with explicit evidence states; no account wall). Studio Member €29/month (Full decision models, regional offer intelligence, blueprint generator history). Studio Ops €99/month (Up to 5 seats, shared shortlist workspace, purchase policy templates). Creator System Blueprint €190/once (Human-reviewed complete-system blueprint for one studio objective). Studio stack audit €890/once (Remote audit with bottleneck analysis and upgrade sequence). Infrastructure Partnership Blueprint €6500/once (Fixed-scope underwriting and operating architecture for a joint AI infrastructure partnership; €6,500 ex VAT). The free library carries every comparison verdict. Membership is monthly; blueprints and audits are one-time. The Infrastructure Partnership Blueprint is €6,500 ex VAT..
 
-## Commerce boundary
+## How to start
 
-Hardware links lead directly to the official source until an approved, unexpired partner destination is configured. Affiliate links disclose commission beside the link and use rel=sponsored. No hardware checkout, customer orders, reseller authorisation or live merchant prices are active in this release. Never infer approval from a brand appearing in the shop.
+- Browse the free library; every comparison verdict is open with no account wall.
+- Pick the membership tier that matches your buying cadence at /pricing.
+- Buy a one-time blueprint or stack audit when a decision carries capital.
+- Commission a fixed-scope infrastructure blueprint when contracts, entities and financing must close together.
+- Time to first result: Free Library is immediate; a blueprint takes a review cycle.
+
+## Limits
+
+- Research-only pages are labelled and are not hands-on test results.
+- Every price carries a merchant, region, currency and verification timestamp.
+- The infrastructure blueprint is a fixed-scope engagement at €6,500 ex VAT.
+
+## Buy
+
+- [Pricing](https://starlight.technology/pricing): Library, membership, blueprints, audits and the infrastructure blueprint with stated prices.
+- [Shop](https://starlight.technology/shop): Curated hardware with fit and constraint comparisons.
+
+## Read
+
+- [Methodology](https://starlight.technology/methodology): The evidence standard every analysis declares.
+- [Guides](https://starlight.technology/guides): Open build guides and comparisons.
+- [Disclosure](https://starlight.technology/disclosure): How merchant relationships and commissions are handled.
+
+## Questions this site answers
+
+### What does Starlight Technology cost?
+
+The library is free. Studio Member is €29 per month, Studio Ops is €99 per month, a Creator System Blueprint is €190 one-time, a Studio stack audit is €890 one-time and an Infrastructure Partnership Blueprint is €6,500 ex VAT one-time.
+
+### Is the research hands-on?
+
+Some of it. Every analysis declares its evidence state: owned-and-tested, hands-on, source-backed research, or decision-model inference. Research-only pages are never described as hands-on testing.
+
+---
+Generated from packages/ax/sites/starlight-technology.json. Facts on https://starlight.technology are authoritative; this file only indexes them.

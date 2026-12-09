@@ -1,0 +1,86 @@
+/**
+ * The visible answer block (AR-READ-01 + AR-READ-11 + AR-READ-04).
+ *
+ * This is the highest-evidence fix in the AX study: pricing answers built from
+ * the business's own pages were 60% accurate against 37% from elsewhere, and
+ * "no concrete prices" is one of the four hedges that undermines a
+ * recommendation. It is rendered as plain HTML text, never an image, a
+ * calculator or a JSON toggle, because most agents read text and not scripts.
+ */
+
+const SYM = { EUR: '€', USD: '$', GBP: '£' }
+const PERIOD = { month: '/mo', year: '/yr', once: ' one-time', seat: '/seat', day: '/day' }
+
+export function pricingFacts(m) {
+  const p = m.pricing || {}
+  const baseSym = SYM[p.currency || 'EUR'] || ''
+  const rows = []
+  const fmt = (plan) => {
+    if (plan.price === 0) return 'Free'
+    const sym = plan.currency ? SYM[plan.currency] || '' : baseSym
+    return plan.price == null ? 'Quoted' : `${sym}${plan.price}${plan.period ? PERIOD[plan.period] || `/${plan.period}` : ''}`
+  }
+  if (p.model === 'free') rows.push({ plan: 'Everything', price: 'Free', limits: p.note || 'No account required.' })
+  if (p.model === 'none') rows.push({ plan: '—', price: 'Not sold here', limits: p.note || 'This surface publishes information only.' })
+  if (p.model === 'quote') rows.push({ plan: 'Engagement', price: 'Quoted', limits: p.note || 'Scoped per project; no public list price.' })
+  if (Array.isArray(p.plans)) {
+    for (const plan of p.plans) {
+      rows.push({
+        plan: plan.name,
+        price: fmt(plan),
+        limits: plan.limits || (plan.includes || []).join('; '),
+      })
+    }
+  }
+  if (!rows.length && p.fromPrice != null) {
+    rows.push({ plan: 'Starts at', price: `${baseSym}${p.fromPrice}${p.period ? PERIOD[p.period] || `/${p.period}` : ''}`, limits: p.note || '' })
+  }
+  if (p.freeTier && !rows.some((r) => /^(Free|€0|\$0|£0)/.test(r.price))) {
+    rows.unshift({ plan: 'Free tier', price: 'Free', limits: 'Entry tier, no card.' })
+  }
+  return rows
+}
+
+/**
+ * Returns `{ html, text }`. `text` is what an agent sees after stripping tags;
+ * the test suite asserts the price of every plan survives that transform.
+ */
+export function answerBlock(m) {
+  const rows = pricingFacts(m)
+  const startSteps = m.answer.start.map((s) => `<li>${escapeHtml(s)}</li>`).join('')
+  const limitList = (m.answer.limits || []).map((l) => `<li>${escapeHtml(l)}</li>`).join('')
+  const reqList = (m.answer.requirements || []).map((r) => `<li>${escapeHtml(r)}</li>`).join('')
+
+  const priceTable = rows.length
+    ? `<table>
+  <caption>${escapeHtml(m.name)} pricing</caption>
+  <thead><tr><th scope="col">Plan</th><th scope="col">Price</th><th scope="col">What you get</th></tr></thead>
+  <tbody>
+${rows.map((r) => `    <tr><th scope="row">${escapeHtml(r.plan)}</th><td>${escapeHtml(r.price)}</td><td>${escapeHtml(r.limits || '')}</td></tr>`).join('\n')}
+  </tbody>
+</table>`
+    : ''
+
+  const html = `<section id="agent-answer" aria-labelledby="agent-answer-title">
+  <h2 id="agent-answer-title">What ${escapeHtml(m.name)} is</h2>
+  <p>${escapeHtml(m.answer.what)}</p>
+  <p><strong>Who it is for:</strong> ${escapeHtml(m.answer.who)}</p>
+  ${m.answer.notFor ? `<p><strong>Not for:</strong> ${escapeHtml(m.answer.notFor)}</p>` : ''}
+  ${priceTable}
+  <h3>How to start</h3>
+  <ol>${startSteps}</ol>
+  ${m.answer.setupTime ? `<p><strong>Time to first result:</strong> ${escapeHtml(m.answer.setupTime)}</p>` : ''}
+  ${limitList ? `<h3>Limits</h3>\n  <ul>${limitList}</ul>` : ''}
+  ${reqList ? `<h3>Requirements</h3>\n  <ul>${reqList}</ul>` : ''}
+</section>`
+
+  return { html, text: stripTags(html), rows }
+}
+
+function stripTags(html) {
+  return html.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/\s+/g, ' ').trim()
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+}

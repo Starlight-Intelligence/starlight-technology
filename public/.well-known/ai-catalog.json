@@ -1,0 +1,57 @@
+{
+  "schema": "https://agentready.org/spec/ai-catalog/v1",
+  "name": "Starlight Technology",
+  "canonical": "https://starlight.technology",
+  "description": "Evidence-led buying intelligence and complete-system design for AI-native creators, teams and operating companies.",
+  "updated": "2026-12-09",
+  "owner": "Starlight Intelligence Systems",
+  "resources": [
+    {
+      "type": "text/html",
+      "rel": "homepage",
+      "href": "https://starlight.technology/",
+      "title": "Starlight Technology",
+      "description": "Evidence-led buying intelligence and complete-system design for AI-native creators, teams and operating companies."
+    },
+    {
+      "type": "text/plain",
+      "rel": "llms-txt",
+      "href": "https://starlight.technology/llms.txt",
+      "title": "Starlight Technology llms.txt",
+      "description": "Curated index of the pages an agent should read."
+    },
+    {
+      "type": "text/html",
+      "rel": "docs",
+      "href": "https://starlight.technology/guides",
+      "title": "Starlight Technology documentation",
+      "description": "Starlight Technology publishes evidence-led comparisons and complete-system builds for AI-native studios. Every analysis declares whether its evidence is owned-and-tested, hands-on, source-backed rese"
+    },
+    {
+      "type": "text/html",
+      "rel": "pricing",
+      "href": "https://starlight.technology/pricing",
+      "title": "Pricing",
+      "description": "Plans, limits and prices as text."
+    },
+    {
+      "type": "application/json",
+      "rel": "structured-data",
+      "href": "https://starlight.technology/",
+      "title": "schema.org JSON-LD",
+      "description": "Organization, WebSite, Product/Offer and FAQ nodes embedded in the homepage."
+    },
+    {
+      "type": "application/xml",
+      "rel": "sitemap",
+      "href": "https://starlight.technology/sitemap.xml",
+      "title": "Sitemap",
+      "description": "Every published page."
+    }
+  ],
+  "policies": {
+    "robots": "https://starlight.technology/robots.txt",
+    "training": "allow",
+    "contact": "frank@frankx.ai"
+  }
+}

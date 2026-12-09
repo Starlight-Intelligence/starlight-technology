@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { checkoutHref, digitalProducts, saasTiers, serviceProducts } from "@/lib/products";
+import { AxAnswerBlock } from "@/components/ax/AxAnswerBlock";
 
 export const metadata: Metadata = {
   title: "Pricing",
@@ -21,6 +22,7 @@ export default function PricingPage() {
         <h1>Membership for buyers. Blueprints when the decision carries capital.</h1>
         <p className="lede">Free library forever. Subscribe for decision models and alerts. Commission fixed-scope work when hardware, organisations, contracts or financing must close together.</p>
       </section>
+      <AxAnswerBlock />
       <div className="tier-grid">
         {saasTiers.map((tier) => (
           <article className={`tier-card${tier.featured ? " is-featured" : ""}`} key={tier.id}>
