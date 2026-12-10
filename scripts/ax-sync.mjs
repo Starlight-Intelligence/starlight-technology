@@ -3,7 +3,7 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { renderRobotsTxt, renderLlmsTxt, llmsLinkTags, renderAiCatalog, jsonLdGraph, answerBlock, renderServerCard } from '../ax/render/index.mjs'
+import { renderRobotsTxt, renderLlmsTxt, llmsLinkTags, renderAiCatalog, jsonLdGraph, answerBlock, answerDataModule, renderServerCard } from '../ax/render/index.mjs'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const m = JSON.parse(readFileSync(join(ROOT, 'ax', 'site.json'), 'utf8'))
@@ -15,6 +15,7 @@ const targets = {
   'ax/jsonld.json': JSON.stringify(jsonLdGraph(m), null, 2) + '\n',
   'ax/answer.html': answerBlock(m).html + '\n',
   'ax/head.html': llmsLinkTags(m) + '\n',
+  'src/components/ax/ax-data.ts': answerDataModule(m),
 }
 if (card) targets['public/.well-known/mcp/server-card.json'] = JSON.stringify(card, null, 2) + '\n'
 

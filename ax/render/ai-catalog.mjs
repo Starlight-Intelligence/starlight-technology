@@ -44,7 +44,9 @@ export function renderAiCatalog(manifest) {
     name: m.name,
     canonical: m.canonical,
     description: m.oneLiner,
-    updated: new Date().toISOString().slice(0, 10),
+    // Deterministic on purpose. `new Date()` here dirtied all 26 committed
+    // catalogs every midnight, so `--check` failed for a reason nobody changed.
+    ...(m.updated ? { updated: m.updated } : {}),
     owner: m.entity?.legalName || m.brand || null,
     resources,
     policies: {
