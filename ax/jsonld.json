@@ -1,0 +1,129 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://starlight.technology/#organization",
+      "name": "Starlight Intelligence Systems",
+      "alternateName": "Starlight Technology",
+      "url": "https://starlight.technology",
+      "description": "Evidence-led buying intelligence and complete-system design for AI-native creators, teams and operating companies.",
+      "founder": {
+        "@type": "Person",
+        "name": "Frank Riemer"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Amsterdam, NL"
+      },
+      "email": "frank@frankx.ai",
+      "sameAs": [
+        "https://github.com/frankxai",
+        "https://www.linkedin.com/in/frankxai"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://starlight.technology/#website",
+      "url": "https://starlight.technology",
+      "name": "Starlight Technology",
+      "description": "Evidence-led buying intelligence and complete-system design for AI-native creators, teams and operating companies.",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://starlight.technology/#organization"
+      }
+    },
+    {
+      "@type": "Product",
+      "@id": "https://starlight.technology/#product",
+      "name": "Starlight Technology",
+      "description": "Starlight Technology publishes evidence-led comparisons and complete-system builds for AI-native studios. Every analysis declares whether its evidence is owned-and-tested, hands-on, source-backed research, or decision-model inference, and prices require a merchant, region, currency and verification timestamp.",
+      "applicationCategory": "buying intelligence and systems design",
+      "audience": {
+        "@type": "Audience",
+        "audienceType": "Creators and small teams making a capital purchase decision on hardware, infrastructure or operating architecture."
+      },
+      "brand": {
+        "@id": "https://starlight.technology/#organization"
+      },
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Free Library",
+          "price": 0,
+          "priceCurrency": "EUR",
+          "availability": "https://schema.org/InStock",
+          "url": "https://starlight.technology/pricing",
+          "description": "Open builds, comparisons and guides with explicit evidence states; no account wall"
+        },
+        {
+          "@type": "Offer",
+          "name": "Studio Member",
+          "price": 29,
+          "priceCurrency": "EUR",
+          "availability": "https://schema.org/InStock",
+          "url": "https://starlight.technology/pricing",
+          "description": "Full decision models, regional offer intelligence, blueprint generator history"
+        },
+        {
+          "@type": "Offer",
+          "name": "Studio Ops",
+          "price": 99,
+          "priceCurrency": "EUR",
+          "availability": "https://schema.org/InStock",
+          "url": "https://starlight.technology/pricing",
+          "description": "Up to 5 seats, shared shortlist workspace, purchase policy templates"
+        },
+        {
+          "@type": "Offer",
+          "name": "Creator System Blueprint",
+          "price": 190,
+          "priceCurrency": "EUR",
+          "availability": "https://schema.org/InStock",
+          "url": "https://starlight.technology/pricing",
+          "description": "Human-reviewed complete-system blueprint for one studio objective"
+        },
+        {
+          "@type": "Offer",
+          "name": "Studio stack audit",
+          "price": 890,
+          "priceCurrency": "EUR",
+          "availability": "https://schema.org/InStock",
+          "url": "https://starlight.technology/pricing",
+          "description": "Remote audit with bottleneck analysis and upgrade sequence"
+        },
+        {
+          "@type": "Offer",
+          "name": "Infrastructure Partnership Blueprint",
+          "price": 6500,
+          "priceCurrency": "EUR",
+          "availability": "https://schema.org/InStock",
+          "url": "https://starlight.technology/pricing",
+          "description": "Fixed-scope underwriting and operating architecture for a joint AI infrastructure partnership; €6,500 ex VAT"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://starlight.technology/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What does Starlight Technology cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The library is free. Studio Member is €29 per month, Studio Ops is €99 per month, a Creator System Blueprint is €190 one-time, a Studio stack audit is €890 one-time and an Infrastructure Partnership Blueprint is €6,500 ex VAT one-time."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the research hands-on?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Some of it. Every analysis declares its evidence state: owned-and-tested, hands-on, source-backed research, or decision-model inference. Research-only pages are never described as hands-on testing."
+          }
+        }
+      ]
+    }
+  ]
+}
