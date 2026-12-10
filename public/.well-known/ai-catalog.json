@@ -1,0 +1,29 @@
+{
+  "name": "Starlight Technology",
+  "url": "https://starlight.technology",
+  "description": "Evidence-led buying intelligence and complete-system design for AI-native creators and small teams.",
+  "language": "en",
+  "updated": "2026-12-09",
+  "publisher": {
+    "name": "Starlight Intelligence",
+    "url": "https://starlightintelligence.org"
+  },
+  "resources": [
+    {
+      "type": "llms-txt",
+      "url": "https://starlight.technology/llms.txt",
+      "title": "Starlight Technology llms.txt",
+      "description": "Curated index of pages agents should read."
+    },
+    {
+      "type": "sitemap",
+      "url": "https://starlight.technology/sitemap.xml",
+      "title": "Sitemap"
+    },
+    {
+      "type": "pricing",
+      "url": "https://starlight.technology/pricing",
+      "title": "Pricing"
+    }
+  ]
+}

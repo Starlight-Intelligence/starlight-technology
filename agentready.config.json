@@ -1,0 +1,10 @@
+{
+  "id": "starlight-technology",
+  "domain": "starlight.technology",
+  "origin": "https://starlight.technology",
+  "name": "Starlight Technology",
+  "description": "Evidence-led buying intelligence and complete-system design for AI-native creators and small teams.",
+  "language": "en",
+  "pricing": "/pricing",
+  "owner": { "name": "Starlight Intelligence", "contact": "https://starlight.technology/about", "securityContact": "https://starlight.technology/" }
+}
