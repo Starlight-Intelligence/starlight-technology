@@ -17,8 +17,33 @@ const mono = IBM_Plex_Mono({
   display: "swap"
 });
 
+const SITE_URL = "https://starlight.technology";
+
+const siteJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${SITE_URL}/#organization`,
+      name: "Starlight Technology",
+      url: SITE_URL,
+      description:
+        "Evidence-led comparisons, complete system builds and infrastructure operating architectures for AI-native creators, teams and operating companies."
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      url: SITE_URL,
+      name: "Starlight Technology",
+      description: "Buying intelligence and operating architecture for AI-native systems.",
+      inLanguage: "en",
+      publisher: { "@id": `${SITE_URL}/#organization` }
+    }
+  ]
+};
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://starlight.technology"),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Starlight Technology — Buying intelligence for AI-native studios",
     template: "%s | Starlight Technology"
@@ -44,6 +69,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en" className={`${syne.variable} ${grotesk.variable} ${inter.variable} ${playfair.variable} ${mono.variable}`}>
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd).replace(/</g, "\\u003c") }}
+        />
         <a className="skip-link" href="#main">
           Skip to content
         </a>
