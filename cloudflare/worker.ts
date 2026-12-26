@@ -7,7 +7,14 @@ const worker = {
   async fetch(request: Request, env: Env, ctx: unknown) {
     // Next serves this force-static route as a file and refuses OPTIONS.
     if (request.method === "OPTIONS" && new URL(request.url).pathname === "/api/infrastructure/manifest") {
-      return new Response(null, { status: 405, headers: { Allow: "GET, HEAD" } });
+      // The refusal carries the same site headers as the file itself, from next.config.ts.
+      const file = await (app as { fetch: Fetch }).fetch(new Request(request.url, { headers: request.headers }), env, ctx);
+      await file.body?.cancel();
+      const headers = new Headers(file.headers);
+      for (const name of ["Content-Type", "Content-Length", "ETag", "Cache-Control", "Last-Modified"]) headers.delete(name);
+      headers.set("Allow", "GET, HEAD");
+      headers.set("Strict-Transport-Security", "max-age=63072000");
+      return new Response(null, { status: 405, headers });
     }
     const response = await (app as { fetch: Fetch }).fetch(request, env, ctx);
     let body = response.body;
