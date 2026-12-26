@@ -31,3 +31,8 @@ Thumbs.db
 
 # local evidence exports
 .tmp/
+
+# cloudflare build
+dist/
+.wrangler/
+.vinext/

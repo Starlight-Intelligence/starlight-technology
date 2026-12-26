@@ -12,7 +12,11 @@ export default function PrivacyPage() {
       </header>
       <section className="article-section">
         <h2>Hosting and measurement</h2>
-        <p>Vercel handles technical requests needed to deliver and protect the site. We use Vercel Web Analytics to understand aggregate use and Speed Insights to measure page performance. These services process visit and performance information to help us operate and improve the site. See Vercel&apos;s <a href="https://vercel.com/docs/analytics/privacy-policy">Web Analytics privacy documentation</a> and <a href="https://vercel.com/docs/speed-insights/privacy-policy">Speed Insights privacy documentation</a>.</p>
+        {process.env.STARLIGHT_ON_CLOUDFLARE ? (
+          <p>Cloudflare handles technical requests needed to deliver and protect the site.</p>
+        ) : (
+          <p>Vercel handles technical requests needed to deliver and protect the site. We use Vercel Web Analytics to understand aggregate use and Speed Insights to measure page performance. These services process visit and performance information to help us operate and improve the site. See Vercel&apos;s <a href="https://vercel.com/docs/analytics/privacy-policy">Web Analytics privacy documentation</a> and <a href="https://vercel.com/docs/speed-insights/privacy-policy">Speed Insights privacy documentation</a>.</p>
+        )}
       </section>
       <section className="article-section">
         <h2>Support and privacy requests</h2>
