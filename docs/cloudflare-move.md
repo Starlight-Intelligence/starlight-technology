@@ -73,5 +73,6 @@ None in the repository. Domain redirects set in the Vercel dashboard were not in
 ## Noticed, not fixed
 
 - `next start` requests `/_vercel/...` scripts that only exist on Vercel (expected).
-- After `build:cloudflare`, a leftover `.next/types` can matter to `pnpm typecheck` only if it mixes
-  with an older Next build; deleting `.next` clears it.
+- `build:cloudflare` rewrites the tracked `next-env.d.ts` and `.next/types`. Do not commit that
+  change. `pnpm typecheck` can then fail against an older Next build until `.next` is deleted or
+  `pnpm build` runs again.
