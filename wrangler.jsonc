@@ -1,0 +1,14 @@
+{
+  // vinext build writes the deployable config to dist/server/wrangler.json.
+  // workers/hardware/ is a separate Worker with its own config and is not touched by this one.
+  "name": "starlight-technology",
+  "main": "cloudflare/worker.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "keep_vars": true,
+  "assets": {
+    "not_found_handling": "none",
+    "binding": "ASSETS"
+  }
+}
