@@ -20,8 +20,8 @@ touched.
 
 - `vite.config.mts` fixes `VERCEL_ENV` to `production`, so a missing hardware store says
   "temporarily unavailable" instead of showing local research records.
-- Vercel Analytics and Speed Insights are left out, and `/privacy` names Cloudflare and mentions no
-  analytics. Keep Cloudflare Web Analytics off, or update that sentence first.
+- Vercel Analytics and Speed Insights are left out. Cloudflare Web Analytics is on for this domain
+  with automatic install, and `/privacy` names it. Turning it off means editing that sentence.
 - Pictures: vinext serves them unresized (one card image was 353 KB against 45 KB from Next).
   `cloudflare/after-build.mjs` makes WebP copies and `cloudflare/worker.ts` answers `/_next/image`
   with them. The five product pictures then weigh the same as from `next start`. No paid binding.
