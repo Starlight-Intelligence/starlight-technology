@@ -47,8 +47,8 @@ Important visual changes require `design-loop-evidence.json`, desktop/mobile ins
 
 - Draft-first PRs.
 - Group meaningful changes; do not push tiny churn.
-- Verify locally before triggering Vercel.
-- One deploy path: Vercel native Git integration after project connection.
+- Verify locally before triggering a deploy.
+- One live deploy path: Cloudflare Workers Builds from `main` (`docs/cloudflare-move.md`), decided by the owner on 2 January 2027. Vercel keeps its last deployment as the way back and handles the www redirect; it does not serve the live host.
 - Do not merge or promote production without verified gates.
 
 ## Frontier experience

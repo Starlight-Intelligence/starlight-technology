@@ -65,7 +65,10 @@ None in the repository. Domain redirects set in the Vercel dashboard were not in
 
 ## Switch-over steps (each needs Frank's yes)
 
-1. Connect one Workers Builds trigger to this branch with the commands above and Node 24.
+The owner approved the move on 2 January 2027. `AGENTS.md` now names Workers Builds as the live
+deploy path, so the Vercel project below is a way back, not a second path.
+
+1. Connect one Workers Builds trigger to `main` with the commands above and Node 24.
 2. Set the values above. Repeat the route checks and run `compare-sites`.
 3. Add the Worker route on the proxied record. Removing it is the way back.
 4. Keep the Vercel project for at least a week.
