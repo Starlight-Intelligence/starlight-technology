@@ -25,21 +25,21 @@
     "react-dom": "19.3.1"
   },
   "devDependencies": {
-    "@cloudflare/vite-plugin": "1.72.4",
-    "@playwright/test": "1.65.2",
-    "@types/node": "^26.6.11",
-    "@types/react": "^19.3.3",
+    "@cloudflare/vite-plugin": "2.2.3",
+    "@playwright/test": "1.66.1",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "6.4.0",
     "@vitejs/plugin-rsc": "0.5.41",
     "eslint": "9.39.5",
     "eslint-config-next": "16.4.6",
     "react-server-dom-webpack": "19.3.1",
-    "sharp": "0.35.5",
+    "sharp": "0.35.6",
     "typescript": "5.9.3",
     "vinext": "1.4.9",
     "vite": "8.4.6",
     "vitest": "5.1.2",
-    "wrangler": "4.176.1"
+    "wrangler": "4.177.0"
   }
 }
